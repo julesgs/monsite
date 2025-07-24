@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}IdentifiantAction index{% endblock %}
+
+{% block body %}
+    <h1>IdentifiantAction index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Ticker</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for identifiant_action in identifiant_actions %}
+            <tr>
+                <td>{{ identifiant_action.id }}</td>
+                <td>{{ identifiant_action.name }}</td>
+                <td>{{ identifiant_action.ticker }}</td>
+                <td>
+                    <a href="{{ path('app_identifiant_action_show', {'id': identifiant_action.id}) }}">show</a>
+                    <a href="{{ path('app_identifiant_action_edit', {'id': identifiant_action.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_identifiant_action_new') }}">Create new</a>
+{% endblock %}

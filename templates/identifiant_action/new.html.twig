@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New IdentifiantAction{% endblock %}
+
+{% block body %}
+    <h1>Create new IdentifiantAction</h1>
+
+    {{ include('identifiant_action/_form.html.twig') }}
+
+    <a href="{{ path('app_identifiant_action_index') }}">back to list</a>
+{% endblock %}
